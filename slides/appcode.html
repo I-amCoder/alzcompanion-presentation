@@ -1,0 +1,26 @@
+<section id="appcode">
+<p class="eyebrow">THE APP · FLUTTER</p>
+<h2>How the app is built</h2>
+<div class="row" style="flex:1; gap:64px;">
+<div class="check" style="flex:1;">
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">One codebase, Android first.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">One folder per feature: login, patient home, caregiver home, plan, memory, mood, map, alerts, settings.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">After login, the app reads the user’s role from the database and opens the right home screen.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">Every screen has a loading, empty and error view.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">Voice notes: speech is turned into text on the phone. The patient checks it, then saves.</p></div>
+</div>
+<table class="plain" style="flex:1; font-size:26px;">
+<tr><th style="width:52%;">Package</th><th>Used for</th></tr>
+<tr><td>firebase_auth</td><td>Login</td></tr>
+<tr><td>cloud_firestore</td><td>Live data</td></tr>
+<tr><td>firebase_messaging</td><td>Phone alerts</td></tr>
+<tr><td>flutter_riverpod</td><td>App state</td></tr>
+<tr><td>go_router</td><td>Screens and role checks</td></tr>
+<tr><td>google_maps_flutter</td><td>Map and safe circle</td></tr>
+<tr><td>geolocator</td><td>Phone location</td></tr>
+<tr><td>speech_to_text</td><td>Voice notes</td></tr>
+<tr><td>dio</td><td>Calls to our server</td></tr>
+</table>
+</div>
+<aside>The current screens will be moved into this feature-folder layout one by one, and connected to real data.</aside>
+</section>

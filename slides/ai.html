@@ -1,0 +1,22 @@
+<section id="ai">
+<p class="eyebrow">THE AI · TECHNICAL</p>
+<h2>Which AI we use, and how</h2>
+<div class="row" style="flex:1; gap:48px;">
+<div class="card hl" style="flex:0.8;">
+<p class="tag">MODEL</p>
+<h3>Google Gemini 3.8 Flash</h3>
+<p class="body" style="margin-bottom:24px;">Model ID: gemini-3.8-flash. Fast, low cost, and good at short answers.</p>
+<p class="body" style="margin-bottom:24px;">Called only from our server, using Google’s google-genai Python library.</p>
+<p class="body">The API key stays on the server. It is never inside the app.</p>
+</div>
+<div style="flex:1.2; display:flex; flex-direction:column; gap:18px;">
+<p class="body" style="color:#2A1838;"><b style="color:#5A007A;">1.</b> The app sends the question with the login token.</p>
+<p class="body" style="color:#2A1838;"><b style="color:#5A007A;">2.</b> The server checks who is asking and which patient.</p>
+<p class="body" style="color:#2A1838;"><b style="color:#5A007A;">3.</b> Health or medicine question? Send a fixed safe reply. Gemini is not called.</p>
+<p class="body" style="color:#2A1838;"><b style="color:#5A007A;">4.</b> Find the best 8 saved notes by matching words and dates. Later: Gemini embeddings for smarter search.</p>
+<p class="body" style="color:#2A1838;"><b style="color:#5A007A;">5.</b> Send Gemini the rules, the notes and the question. Low temperature (0.2) for steady answers.</p>
+<p class="body" style="color:#2A1838;"><b style="color:#5A007A;">6.</b> No notes found? Return “I couldn’t find a saved entry.” Save a log with the note IDs used.</p>
+</div>
+</div>
+<aside>This method is called retrieval: we fetch the patient’s own notes first, then let the AI answer only from them. The model name can be changed in one setting if Google releases a newer one.</aside>
+</section>

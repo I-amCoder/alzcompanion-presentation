@@ -1,0 +1,23 @@
+<section id="memory">
+<p class="eyebrow">MEMORY HELPER (AI)</p>
+<h2>How the memory helper answers</h2>
+<div class="row" style="flex:1;">
+<div class="card rise" style="--i:0; flex:1.1;">
+<h3>Example</h3>
+<p class="small" style="margin-bottom:8px;">Saved note, Monday:</p>
+<p class="body" style="color:#2A1838; margin-bottom:28px;">“Had lunch with my daughter Sara.”</p>
+<p class="small" style="margin-bottom:8px;">Patient asks:</p>
+<p class="body" style="color:#2A1838; margin-bottom:28px;">“Who did I eat lunch with?”</p>
+<p class="small" style="margin-bottom:8px;">Helper says:</p>
+<p class="body" style="color:#5A007A; font-weight:700;">“On Monday you had lunch with your daughter Sara.”</p>
+</div>
+<div class="check rise" style="--i:1; flex:1; padding-left:24px;">
+<div class="item"><x-icon name="Check"></x-icon><p class="body">Answers <b>only</b> from notes the patient saved.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body">If there is no note, it says: “I couldn’t find a saved entry about that.”</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body">Never makes up people, dates or events.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body">Never talks about illness or medicine. It says “ask your caregiver or doctor”.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body">Uses short, kind, simple sentences.</p></div>
+</div>
+</div>
+<aside>The AI is Google Gemini. Our server finds the right saved notes first, then asks Gemini to answer only from those notes. This stops the AI from inventing memories.</aside>
+</section>

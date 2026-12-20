@@ -1,0 +1,17 @@
+<section id="data">
+<p class="eyebrow">THE DATABASE · FIRESTORE</p>
+<h2>What we store, and where</h2>
+<table class="plain rise" style="--i:0; font-size:27px;">
+<tr><th style="width:36%;">Place</th><th>What it holds</th></tr>
+<tr><td><b>users</b></td><td>Name, email, role (patient or caregiver), phone alert tokens</td></tr>
+<tr><td><b>patients</b></td><td>Name, photo, emergency contact, linked caregiver, safe circle</td></tr>
+<tr><td>patients › <b>scheduleItems</b></td><td>Daily plan: title, time, who made it</td></tr>
+<tr><td>patients › <b>memoryEntries</b></td><td>Saved notes: text, typed or voice, time</td></tr>
+<tr><td>patients › <b>moodEntries</b></td><td>Mood emoji, short note, time</td></tr>
+<tr><td>patients › <b>locations</b></td><td>Latitude, longitude, accuracy, time</td></tr>
+<tr><td>patients › <b>alerts</b></td><td>Type, message, time, seen or not</td></tr>
+<tr><td>patients › <b>assistantLogs</b></td><td>Question, answer, which notes were used</td></tr>
+</table>
+<p class="small" style="margin-top:24px;">All times are set by the server clock, not the phone, so they can’t be faked.</p>
+<aside>Everything about a patient lives under that patient’s record. This makes the safety rules simple: you can read it only if you are that patient or their linked caregiver.</aside>
+</section>

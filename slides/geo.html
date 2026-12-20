@@ -1,0 +1,22 @@
+<section id="geo">
+<p class="eyebrow">LOCATION AND ALERTS · TECHNICAL</p>
+<h2>The numbers behind safe-area alerts</h2>
+<div class="row" style="flex:1; gap:48px;">
+<table class="plain" style="flex:1.1; font-size:27px;">
+<tr><th style="width:58%;">Setting</th><th>Value</th></tr>
+<tr><td>Phone sends location</td><td>Every 60 s or 25 m</td></tr>
+<tr><td>Ignore weak GPS worse than</td><td>100 m</td></tr>
+<tr><td>Readings outside before alert</td><td>2</td></tr>
+<tr><td>Time outside before alert</td><td>60 s</td></tr>
+<tr><td>Wait before the next alert</td><td>15 min</td></tr>
+<tr><td>Location shown as “old” after</td><td>10 min</td></tr>
+</table>
+<div class="check" style="flex:0.9;">
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">Phone: geolocator package, with a background service on Android.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">Server: distance worked out with the haversine formula.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">Alerts sent with firebase-admin to the caregiver’s phone. Tapping opens the map.</p></div>
+<div class="item"><x-icon name="Check"></x-icon><p class="body" style="font-size:28px;">Dead phone tokens are removed automatically.</p></div>
+</div>
+</div>
+<aside>These numbers are starting values. We will adjust them after testing on real phones, because GPS and battery behaviour differ between devices.</aside>
+</section>

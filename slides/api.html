@@ -1,0 +1,18 @@
+<section id="api">
+<p class="eyebrow">THE SERVER · FASTAPI (PYTHON)</p>
+<h2>What the server does</h2>
+<table class="plain rise" style="--i:0; font-size:27px;">
+<tr><th style="width:38%;">Address</th><th>What it does</th></tr>
+<tr><td><b>POST</b> /api/chat/message</td><td>Takes a question, finds saved notes, asks Gemini, returns the answer</td></tr>
+<tr><td><b>POST</b> /api/location/update</td><td>Takes the phone’s location, checks the numbers make sense, saves it</td></tr>
+<tr><td><b>POST</b> /api/geofence/check</td><td>Checks if the patient is outside the safe circle</td></tr>
+<tr><td><b>POST</b> /api/notifications/send</td><td>Sends a phone alert to the caregiver (server only)</td></tr>
+<tr><td><b>POST</b> /api/alerts/{id}/acknowledge</td><td>Caregiver marks an alert as seen</td></tr>
+</table>
+<div class="row" style="margin-top:32px;">
+<div class="card" style="padding:28px;"><p class="body" style="font-size:26px;">Every call must carry the user’s Firebase login token. The server checks it first.</p></div>
+<div class="card" style="padding:28px;"><p class="body" style="font-size:26px;">Then it checks the user is that patient, or their linked caregiver. If not: blocked.</p></div>
+<div class="card" style="padding:28px;"><p class="body" style="font-size:26px;">Each address has tests: works, no login, wrong patient, bad input.</p></div>
+</div>
+<aside>The server is built with FastAPI and the firebase-admin library. It runs async so slow AI calls do not block other users.</aside>
+</section>

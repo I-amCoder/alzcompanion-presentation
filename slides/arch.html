@@ -1,0 +1,16 @@
+<section id="arch">
+<p class="eyebrow">HOW THE PARTS CONNECT</p>
+<h2>System design</h2>
+<div style="position:relative; width:1664px; height:580px;">
+<div class="card" style="position:absolute; left:0px; top:150px; width:400px; height:280px; padding:32px;"><p class="tag">PHONE</p><h3>The app</h3><p class="body" style="font-size:24px;">Flutter. Patient and caregiver screens. Talks to Firebase and to our server.</p></div>
+<div class="card" style="position:absolute; left:620px; top:0px; width:440px; height:260px; padding:32px;"><p class="tag">GOOGLE CLOUD</p><h3>Firebase</h3><p class="body" style="font-size:24px;">Login (Auth), database (Firestore), phone alerts (Messaging).</p></div>
+<div class="card hl" style="position:absolute; left:620px; top:320px; width:440px; height:260px; padding:32px;"><p class="tag">OUR CODE</p><h3>The server</h3><p class="body" style="font-size:24px;">FastAPI in Python. AI answers, location checks, sends alerts.</p></div>
+<div class="card" style="position:absolute; left:1264px; top:320px; width:400px; height:260px; padding:32px;"><p class="tag">AI</p><h3>Gemini</h3><p class="body" style="font-size:24px;">Gemini 3.8 Flash writes the memory answers.</p></div>
+<x-connector x1="400" y1="230" x2="620" y2="130" head="both" style="color:#5A007A; border-width:4px;"></x-connector>
+<x-connector x1="400" y1="350" x2="620" y2="450" head="both" style="color:#5A007A; border-width:4px;"></x-connector>
+<x-connector x1="840" y1="320" x2="840" y2="260" head="both" style="color:#5A007A; border-width:4px;"></x-connector>
+<x-connector x1="1060" y1="450" x2="1264" y2="450" head="both" style="color:#5A007A; border-width:4px;"></x-connector>
+</div>
+<p class="small" style="margin-top:24px;">The app reads and writes simple data (plan, notes, mood) straight to Firebase. Anything sensitive goes through our server. The app also uses Google Maps to draw the map.</p>
+<aside>Simple reads and writes go straight to Firestore so the screens update live. The AI, location checks and alerts run on our server, because they need secret keys and must not be trusted to the phone.</aside>
+</section>

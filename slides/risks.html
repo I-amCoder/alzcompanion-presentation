@@ -1,0 +1,15 @@
+<section id="risks">
+<p class="eyebrow">WHAT COULD GO WRONG</p>
+<h2>Problems we expect, and our fix</h2>
+<table class="plain rise" style="--i:0; font-size:28px;">
+<tr><th style="width:40%;">Problem</th><th>Our fix</th></tr>
+<tr><td>GPS is not exact, so false alarms</td><td>Ignore weak readings, wait before alerting, one alert per trip</td></tr>
+<tr><td>Phone stops sending location to save battery</td><td>Test on real phones and explain the limits</td></tr>
+<tr><td>AI makes up a memory</td><td>Answer only from saved notes; say when nothing is found</td></tr>
+<tr><td>App is too hard for the patient</td><td>Big text, few screens, test with caregivers</td></tr>
+<tr><td>Someone sees data they should not</td><td>Firebase rules, server checks and security tests</td></tr>
+<tr><td>Voice typing gets words wrong</td><td>Let the patient fix the text; typing always available</td></tr>
+<tr><td>No internet</td><td>Save and send later; show what is not sent yet</td></tr>
+</table>
+<aside>Most of these risks are about trust. A false alarm or a made-up memory would make the app unsafe, so we design against them from the start.</aside>
+</section>

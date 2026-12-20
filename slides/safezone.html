@@ -1,0 +1,17 @@
+<section id="safezone">
+<p class="eyebrow">SAFE AREA ALERTS</p>
+<h2>How a safe-area alert works</h2>
+<div class="flow rise" style="--i:0;">
+<div class="card"><p class="tag">STEP 1</p><h3>Caregiver</h3><p class="body">Draws a safe circle around home on the map.</p></div>
+<x-connector head="end"></x-connector>
+<div class="card"><p class="tag">STEP 2</p><h3>Patient’s phone</h3><p class="body">Sends its location every minute or so.</p></div>
+<x-connector head="end"></x-connector>
+<div class="card"><p class="tag">STEP 3</p><h3>Our server</h3><p class="body">Checks: is the patient outside the circle?</p></div>
+<x-connector head="end"></x-connector>
+<div class="card hl"><p class="tag">STEP 4</p><h3>Alert</h3><p class="body">Caregiver’s phone gets a message right away.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="body rise" style="--i:2; color:#2A1838;"><b>No false alarms:</b> we ignore weak GPS readings, wait for two readings outside the circle, and send only one alert per trip out.</p>
+<p class="body rise" style="--i:3; margin-top:20px;">The map always shows when the location was last updated, so old data is never shown as live.</p>
+<aside>Location is only shared after the patient agrees, and only the linked caregiver can see it.</aside>
+</section>

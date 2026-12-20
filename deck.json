@@ -1,0 +1,10 @@
+{
+  "title": "AlzCompanion — Requirements & Plan",
+  "description": "AlzCompanion: requirements, system design and technical implementation plan.",
+  "fonts": "https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Nunito+Sans:wght@400;600;700&display=swap",
+  "order": [
+    "cover", "what", "users", "patient", "caregiver", "memory", "safezone",
+    "tools", "arch", "appcode", "data", "api", "ai", "aiprompt", "geo", "security",
+    "rules", "now", "plan", "order", "testing", "risks", "next"
+  ]
+}

@@ -1,0 +1,46 @@
+/* Presentation shell: the 1920x1080 stage, controls and print layout. Slide styles live in deck.css. */
+html, body { margin: 0; height: 100%; background: #140C1C; overflow: hidden; }
+
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  overflow: hidden;
+  box-shadow: 0 10px 60px rgba(0, 0, 0, 0.5);
+}
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
+#stage > section.active, #stage > section.measure { display: flex; }
+#stage > section.measure { visibility: hidden; }
+#stage > section > aside { display: none; }
+
+/* Element defaults the slide markup relies on */
+h1, h2, h3, p { margin: 0; }
+x-icon { display: inline-block; flex: none; width: 32px; height: 32px; }
+x-connector { display: block; flex: none; }
+x-connector.pinned { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.flow x-connector { height: 40px; }
+table { border-collapse: collapse; }
+table.plain th, table.plain td { text-align: left; padding: 0.45em 0.6em; border-bottom: 2px solid #E4DCD2; vertical-align: top; }
+
+/* Controls */
+#ui { position: fixed; right: 20px; bottom: 16px; display: flex; gap: 8px; align-items: center; font: 600 14px 'Nunito Sans', Arial, sans-serif; color: #D9CFE3; z-index: 10; }
+#ui button { background: rgba(255, 255, 255, 0.12); color: #FAF7F2; border: 0; border-radius: 8px; width: 36px; height: 32px; font-size: 18px; cursor: pointer; }
+#ui button:hover { background: rgba(255, 255, 255, 0.24); }
+#progress { position: fixed; left: 0; bottom: 0; height: 4px; width: 100%; z-index: 10; }
+#bar { height: 100%; width: 0; background: #E8A33D; transition: width 200ms ease; }
+#notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 30vh; overflow: auto; padding: 16px 24px 40px; background: rgba(20, 12, 28, 0.95); color: #FAF7F2; font: 18px/1.5 'Nunito Sans', Arial, sans-serif; z-index: 9; }
+body.show-notes #notes { display: block; }
+#help { position: fixed; left: 20px; bottom: 16px; font: 13px 'Nunito Sans', Arial, sans-serif; color: rgba(217, 207, 227, 0.6); z-index: 10; }
+
+/* Print / Save as PDF: one slide per page */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: none; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; box-shadow: none; overflow: visible; }
+  #stage > section { position: relative; display: flex !important; visibility: visible !important; page-break-after: always; break-after: page; }
+  #stage > section * { animation: none !important; }
+  #ui, #progress, #notes, #help { display: none !important; }
+}
